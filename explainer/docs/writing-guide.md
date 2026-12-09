@@ -44,7 +44,7 @@ the right column is what the developer page adds.
 |---|---|---|
 | ledger | a shared record that many computers keep identical copies of | ledger (CAIP-2 chain id + CLPR Service address) |
 | validators; sealing a line | the computers that agree on each new line; agreement that cannot be undone | consensus, finality |
-| state proof | the validators' signature on a summary of the ledger, plus the path to one line | state proof |
+| state proof | the sending ledger's own proof of a summary of its state, plus the path to one line | state proof |
 | endpoint | the program that carries messages and proofs between ledgers; it can delay, not forge | CLPR Endpoint; endpoint sync over gRPC |
 | CLPR Service | the protocol's own part of each ledger: queues, channels, checks, payment | CLPR Service (native in Hiero nodes; Solidity on EVM) |
 | outbound queue | where a ledger keeps the messages it has sent until they are answered | outbound queue, per channel (the recommended design caps each connector's share) |
@@ -53,7 +53,7 @@ the right column is what the developer page adds.
 | trust anchor | the other ledger's signing identity that a channel keeps on file | trust anchor (verifier-specific; changed only by proof) |
 | verifier | the small program that checks one kind of proof | verifier contract (on Hiero, built-in or deployed) |
 | connector | the account that agrees to pay for a message | connector (approval, charge, stake, slashing) |
-| reply | the one answer each message gets, unless its channel can no longer drain | REPLY message, with one of four statuses |
+| reply | the one answer each DATA message gets, unless its channel can no longer drain | REPLY message, with one of four statuses |
 | control message | a message the protocol sends itself to update settings | CONTROL message (`ConfigUpdate`) |
 | bundle | a batch of messages proven together | bundle |
 | endpoint manifest | each ledger's on-chain list of endpoint addresses | endpoint manifest (versioned, proven per channel) |
@@ -83,8 +83,8 @@ raise them upstream.
   a specification property.
 - That a step with no on-chain trace was "observed".
 - That nothing sits between the two ledgers. Endpoints relay every bundle: they can delay a
-  message but cannot forge one. Say "proofs instead of a bridge", not "nothing in between" or "no bridge to trust".
-- That a verifier is immutable or can never change. Its address is fixed for the Channel's
+  message but cannot forge one. Say "proofs instead of a bridge", not "nothing in between" or "no bridge to trust". <!-- vocab-allow: rule naming a retired phrase -->
+- That a verifier is immutable or can never change. Its address is fixed for the Channel's <!-- vocab-allow: rule naming a retired claim -->
   lifetime, but the contract may sit behind an upgradeable proxy.
 - That CLPR holds no funds. Under the recommended design the CLPR Service holds each connector's
   locked stake; what it never pools is user assets.
@@ -102,9 +102,9 @@ raise them upstream.
 - Anything about ledgers the spec does not document as supported. The contracts repository
   contains verifier code for other proof systems; the site says it "carries verifier code" and
   stops there.
-- That CLPR "guarantees delivery". It guarantees that a payload was produced on the peer ledger and
+- That CLPR "guarantees delivery". It guarantees that a payload was produced on the peer ledger and <!-- vocab-allow: rule naming a retired phrase -->
   not altered (authenticity and integrity) and that messages arrive in order with exactly one
-  response each; delivery itself needs at least one honest, reachable endpoint per side, and
+  response to each DATA message; delivery itself needs at least one honest, reachable endpoint per side, and
   without one messages wait but are never forged.
 - That CLPR interprets payloads or does application work. A message is opaque bytes; token
   transfers, contract calls, swaps and every other meaning belong to the applications at each end
@@ -113,18 +113,18 @@ raise them upstream.
 - That trust disappears. It moves to the ledgers, their CLPR Services and the Channel's verifier,
   and anyone can register a Channel with any verifier. Never write "as safe as the two ledgers,
   and not one bit less".
-- Product or vendor names for a ledger type that the specification does not name. Besu may be
-  named, because the specification documents it as a ledger (`ledgers/besu/`) in the EVM family;
-  for any other EVM ledger say "EVM ledger" and name QBFT or CometBFT only as the proof type an
-  endpoint or verifier handles.
+- A ledger name that no pinned upstream repository uses. Name a ledger the way the specification
+  (`ledgers/besu/`) or the reference code (a verifier directory such as `src/verifiers/evm/ethereum`)
+  names it; a ledger that neither names is "an EVM ledger". QBFT and CometBFT are proof types, never
+  ledger names.
 - Anything about other interledger designs that HIP-1535's Motivation does not say. It says
   interledger solutions often rely on an intermediary
-  consensus layer, a federated bridge, an external validator set or a custodian. Write "many
+  trust layer: a federated bridge, an external validator set or a wrapped-asset custodian. Write "many
   bridges", never "typical", "most" or "all", and give no figures, no failure counts and no
   "keeps failing".
 - Maturity the sources do not claim. The site's host calls the lab a place for "very early open
   projects": the specification is still changing, some economic parameters are open and the
-  endpoint is described as a prototype. Say "reference implementation", not "deployable today"
+  endpoint is described as a prototype. Say "reference implementation", not "deployable today" <!-- vocab-allow: rule naming a retired phrase -->
   or "production ready". Overview §8 names the application patterns; it does not specify them.
 - Who the maintainers are, beyond what the governance repository says (`teams.yml` lists people,
   not companies). Hashgraph acted "pursuant to its agreement with" the Hedera Governing Council,
@@ -161,7 +161,7 @@ Write: the roles and what each does, the lifecycle of a channel, the trust chain
 
 Leave to the specification: field names and numbers, struct, interface and ABI layouts, state tree tags, fixed addresses, port numbers and defaults, formulas and parameters, how a hash is folded, class and module names of an implementation, and lists of where an implementation differs from the text.
 
-When a sync changes such a detail, delete it from the page if the sentence still reads without it. Update it only when a reader cannot follow the concept without it. `node checks/check-detail.mjs` (part of `pnpm run check`) fails on field numbers, fixed addresses, port numbers, tag numbers and code blocks that lay out fields or an interface. A deliberate exception carries `detail-allow: <reason>` on its line or the line before; the weekly upstream report lists them. Figures, simulations and journey rows that name fields show the pinned snapshot, which the notice at the top of the developer page says.
+When a sync changes such a detail, delete it from the page if the sentence still reads without it. Update it only when a reader cannot follow the concept without it. `node checks/check-spec-detail.mjs` (part of `pnpm run check`) fails on field numbers, fixed addresses, port numbers, tag numbers and code blocks that lay out fields or an interface. A deliberate exception carries `detail-allow: <reason>` on its line or the line before; the weekly upstream report lists them. Figures, simulations and journey rows that name fields show the pinned snapshot, which the notice at the top of the developer page says.
 
 ## LFDT website requirements
 

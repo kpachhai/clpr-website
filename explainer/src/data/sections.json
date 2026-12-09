@@ -94,6 +94,11 @@
           "doc": "service",
           "anchor": "51-who-submits",
           "label": "CLPR Service §5.1"
+        },
+        {
+          "doc": "service",
+          "anchor": "32-registration-and-admission",
+          "label": "CLPR Service §3.2"
         }
       ]
     },
@@ -297,6 +302,11 @@
           "doc": "stakes",
           "anchor": "23-proceeds",
           "label": "Stakes and bonds §2.3"
+        },
+        {
+          "doc": "service",
+          "anchor": "61-verifier-choice",
+          "label": "CLPR Service §6.1"
         }
       ]
     },
@@ -444,6 +454,21 @@
           "doc": "service",
           "anchor": "61-verifier-choice",
           "label": "CLPR Service §6.1"
+        },
+        {
+          "doc": "connectorSetup",
+          "anchor": "4-authorization-of-outbound-messages",
+          "label": "Connector setup §4"
+        },
+        {
+          "doc": "connectorSetup",
+          "anchor": "5-removal",
+          "label": "Connector setup §5"
+        },
+        {
+          "doc": "stakes",
+          "anchor": "1-connector-stake",
+          "label": "Stakes and bonds §1"
         }
       ]
     },
@@ -477,7 +502,33 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
+        },
+        {
+          "doc": "channelSetup",
+          "anchor": "2-registration",
+          "label": "Channel setup §2"
+        },
+        {
+          "doc": "service",
+          "anchor": "61-verifier-choice",
+          "label": "CLPR Service §6.1"
+        },
+        {
+          "doc": "manifest",
+          "anchor": "5-manifest-proofs",
+          "label": "Endpoint manifest §5"
+        },
+        {
+          "doc": "connectorSetup",
+          "anchor": "3-connectors-on-both-ledgers",
+          "label": "Connector setup §3"
+        },
+        {
+          "doc": "repo",
+          "id": "clpr-smart-contracts",
+          "path": "src/verifiers/evm",
+          "label": "contracts verifier directory"
         }
       ]
     },
@@ -776,6 +827,11 @@
           "doc": "service",
           "anchor": "7-recovery-scenarios",
           "label": "CLPR Service §7"
+        },
+        {
+          "doc": "stakes",
+          "anchor": "2-slashing-and-bans",
+          "label": "Stakes and bonds §2"
         }
       ]
     },
@@ -848,6 +904,11 @@
           "doc": "service",
           "anchor": "1-structure-and-internal-state",
           "label": "CLPR Service §1"
+        },
+        {
+          "doc": "messaging",
+          "anchor": "9-acknowledgement",
+          "label": "Messaging §9"
         }
       ]
     },
@@ -1232,6 +1293,26 @@
           "doc": "service",
           "anchor": "52-checks-before-submitting",
           "label": "CLPR Service §5.2"
+        },
+        {
+          "doc": "manifest",
+          "anchor": "6-endpoint-discovery",
+          "label": "Endpoint manifest §6"
+        },
+        {
+          "doc": "transitions",
+          "anchor": "2-bundle-processing",
+          "label": "Channel state transitions §2"
+        },
+        {
+          "doc": "transitions",
+          "anchor": "3-progress",
+          "label": "Channel state transitions §3"
+        },
+        {
+          "doc": "ledgerConfig",
+          "anchor": "51-configupdate",
+          "label": "Ledger configuration §5.1"
         }
       ]
     },
@@ -1354,6 +1435,12 @@
           "id": "clpr-spec",
           "path": "ledgers/besu/proof-schemes/qbft-epoch.md",
           "label": "QBFT proof scheme: epoch"
+        },
+        {
+          "doc": "repo",
+          "id": "clpr-spec",
+          "path": "ledgers/hiero/proof-schemes/hints.md",
+          "label": "Hiero proof scheme: hinTS"
         }
       ]
     },
@@ -1496,6 +1583,11 @@
           "id": "clpr-smart-contracts",
           "path": "src/logic/BundleLogic.sol",
           "label": "BundleLogic.sol"
+        },
+        {
+          "doc": "messaging",
+          "anchor": "3-payload-encoding",
+          "label": "Messaging §3"
         }
       ]
     },
@@ -1687,6 +1779,12 @@
           "doc": "conventions",
           "anchor": "3-abstract-data-structures",
           "label": "Conventions §3"
+        },
+        {
+          "doc": "repo",
+          "id": "clpr-spec",
+          "path": "protocol/open-issues.md",
+          "label": "Open issues"
         }
       ]
     },

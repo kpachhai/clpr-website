@@ -23,7 +23,7 @@ const recoverTone = (recovers: string) => (recovers.startsWith('Outside') ? 'bad
     {groups.map((g) => (
       <div class="group">
         <span class="kicker">{g.kicker}</span>
-        {g.keys.map((k) => { const c = byKey[k]; return <button class="btn" type="button" data-case={c.k} data-state={short(c.state)} data-tone={tone(c.state)} data-ref={c.refLabel} aria-pressed={c.k === cases[0].k ? 'true' : 'false'}>{c.q}</button>; })}
+        {g.keys.map((k) => { const c = byKey[k]; return <button class="btn" type="button" data-case={c.k} data-state={short(c.state)} data-tone={tone(c.state)} aria-pressed={c.k === cases[0].k ? 'true' : 'false'}>{c.q}</button>; })}
       </div>
     ))}
   </div>
@@ -39,7 +39,7 @@ const recoverTone = (recovers: string) => (recovers.startsWith('Outside') ? 'bad
       </div>
     ))}
   </div>
-  <div class="sim__log" data-role="log"><span class="line" data-role="line">case: {cases[0].k} · state: {short(cases[0].state)} · source: {cases[0].refLabel}</span>{cases.length} cases; pick one above and the card and the state pill follow it.</div>
+  <div class="sim__log" data-role="log"><span class="line" data-role="line">case: {cases[0].k} · state: {short(cases[0].state)}</span>{cases.length} cases; pick one above and the card and the state pill follow it.</div>
 </div>
 <style>
   .failures .sim__controls.picker { flex-direction: column; align-items: stretch; gap: 10px; border-top: 0; border-bottom: 1px solid var(--border); }
@@ -70,7 +70,7 @@ const recoverTone = (recovers: string) => (recovers.startsWith('Outside') ? 'bad
       status.textContent = b.dataset.state!;
       status.className = `pill ${b.dataset.tone}`;
       if (changed) status.classList.add('pulse');
-      line.textContent = `case: ${b.dataset.case} · state: ${b.dataset.state} · source: ${b.dataset.ref}`;
+      line.textContent = `case: ${b.dataset.case} · state: ${b.dataset.state}`;
     });
   }
 </script>

@@ -56,7 +56,9 @@
       "n": 1,
       "phase": "queue",
       "label": "sendMessage()",
+      "labelPlain": "send",
       "title": "The application calls sendMessage on the CLPR Service",
+      "titlePlain": "The application asks its CLPR Service to send a message",
       "plain": "One function call from the application to its CLPR Service. It hands over four things: which channel to use, which connector is paying, who the message is for, and the message itself. The application does no cross-ledger work of its own; it passes all of that to the CLPR Service and gets back a message id.",
       "protocol": "The application calls sendMessage on the Hiero CLPR Service with the channel id, the connector id, the target application and the message data. Any caller can send. The CLPR Service sets the message's sender to the caller's address, never to a value the caller supplies, and on success returns the new message id, which the application uses to match the eventual reply.",
       "lit": [
@@ -251,7 +253,9 @@
       "n": 8,
       "phase": "prove",
       "label": "gRPC open",
+      "labelPlain": "sync opens",
       "title": "A sync stream opens and BundleRequests are exchanged",
+      "titlePlain": "A sync stream opens and each side says what it has received",
       "plain": "An endpoint of one ledger opens a sync session with an endpoint of the other. Each side says which message it has reached, so the other knows exactly what to send.",
       "protocol": "A sync cycle is one new bidirectional gRPC stream for one channel, opened by an initiator to an endpoint chosen from the peer manifest. Each side first sends a BundleRequest with its received message id, its channel status, the id of the trust anchor it holds and the manifest version it holds; each then answers the other with at most one bundle. Under the specification the stream runs over TLS when the responder's manifest entry carries a certificate, in plaintext otherwise, with no fallback and no client certificate; the reference endpoint serves it in plaintext. The request is unproven: it only shapes the bundle and never changes state. Delivery is pulled, not pushed.",
       "lit": [
@@ -259,6 +263,11 @@
         "epB"
       ],
       "refs": [
+        {
+          "doc": "endpointSync",
+          "anchor": "1-purpose-and-roles",
+          "label": "Endpoint sync §1"
+        },
         {
           "doc": "endpointSync",
           "anchor": "3-exchange",
@@ -312,7 +321,9 @@
       "n": 10,
       "phase": "prove",
       "label": "gRPC send",
+      "labelPlain": "bundle sent",
       "title": "The BundleResponse travels down the stream",
+      "titlePlain": "The bundle travels down the stream",
       "plain": "The messages, together with their proof, travel down the open stream to the other ledger's endpoint.",
       "protocol": "A BundleResponse carries one opaque bundle in the wire layout of the source's proof scheme: the proven queue metadata, a contiguous run of messages, and the proven id and running hash of the last one. Proving the last running hash and recomputing the chain binds every message in the run. A bundle may end before the sender's latest message, and may carry no messages at all.",
       "lit": [
@@ -365,6 +376,7 @@
       "n": 12,
       "phase": "cross",
       "label": "submitBundle()",
+      "labelPlain": "bundle submitted",
       "title": "The bundle lands on the EVM CLPR Service",
       "plain": "The endpoint sends an ordinary transaction on the destination ledger carrying the bundle. Everything from here until the reply is queued happens inside this single transaction.",
       "protocol": "Any account may call submitBundle with the channel id and the bundle; submission is permissionless. Processing is atomic: a bundle rejected at any step changes nothing and costs the submitter its fee. Under the recommended design, the submitter receives every execution charge and slash penalty the bundle produces; if that transfer fails, the CLPR Service may pay its administrator instead, and on EVM ledgers a last fallback credits the submitter a pending withdrawal.",
@@ -395,6 +407,7 @@
       "n": 13,
       "phase": "cross",
       "label": "verifyBundle()",
+      "labelPlain": "proof verified",
       "title": "The verifier checks the threshold signature and the Merkle paths",
       "plain": "The verifier checks the Hiero nodes' joint signature and the proof paths against the signing key on record for this channel. If the network's roster has changed since, the bundle also proves the chain of keys from the recorded one to the new one. The endpoints that carried the bundle are trusted for none of it.",
       "protocol": "The CLPR Service calls the channel's verifier with the bundle, the stored trust anchor and the channel context; the call is read-only and the verifier keeps no per-channel state. Under the hinTS proof scheme the trust anchor names one hinTS verification key. The verifier checks the Merkle paths to the block root of the channel record, the last message and, when present, the endpoint manifest; the earlier messages are bound by the running hash. It checks the threshold signature on that root, which counts only from nodes holding more than half of the consensus weight. A bundle signed under a later key carries a provenance chain, each key signed by its predecessor; the verifier then returns a trust anchor change, stored before any message is processed. It returns the queue metadata, the messages, and the last message's id and running hash.",
@@ -403,6 +416,11 @@
         "verB"
       ],
       "refs": [
+        {
+          "doc": "verifierIface",
+          "anchor": "1-verifier-contracts-and-trust-anchors",
+          "label": "Verifier interface §1"
+        },
         {
           "doc": "verifierIface",
           "anchor": "3-verifybundle",
@@ -484,6 +502,7 @@
       "n": 16,
       "phase": "cross",
       "label": "onClprMessage()",
+      "labelPlain": "application called",
       "title": "The application receives the message and answers it",
       "plain": "The application on the other ledger receives the message, does its work and returns its answer. This is the moment the message has actually crossed; everything before it was transport.",
       "protocol": "The CLPR Service calls the target application's onClprMessage with the channel id, the sender and the message data, within the execution budget. Returned bytes become the reply with status SUCCESS. A revert, a target that is not an application, or return data that is not bytes gives APPLICATION_ERROR, as does a reply too large for the peer. A failing application affects only its own reply, never the bundle.",
@@ -608,13 +627,13 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/bundle-aggregation.md",
-          "label": "QBFT ledger bundle aggregation"
+          "label": "Besu bundle aggregation"
         },
         {
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
         },
         {
           "doc": "repo",
@@ -628,6 +647,7 @@
       "n": 21,
       "phase": "return",
       "label": "gRPC back",
+      "labelPlain": "bundle back",
       "title": "Delivery to the Hiero endpoint, then pre-verification",
       "plain": "The reply exists only once the destination has processed the message, so a later sync carries it back. The receiving Hiero node is expected to check it before submitting it.",
       "protocol": "A later sync cycle carries the REPLY back. Recommended practice on Hiero: the receiving node checks every bundle before submitting it, for the channel status, the size, local verification, the trust anchor and progress, and skips a bundle that makes no progress.",
@@ -700,7 +720,7 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
         },
         {
           "doc": "repo",
@@ -736,7 +756,7 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
         },
         {
           "doc": "transitions",
@@ -773,6 +793,7 @@
       "n": 26,
       "phase": "close",
       "label": "onClprResponse()",
+      "labelPlain": "called back",
       "title": "The original application is called back",
       "plain": "The original application is called back with the message id, a status, and whatever the other side sent back.",
       "protocol": "The CLPR Service delivers the message id, the status and the reply data to the application that sent the DATA message, through its onClprResponse callback. The status is SUCCESS, APPLICATION_ERROR, CONNECTOR_NOT_FOUND or CONNECTOR_UNDERFUNDED. Delivery is best effort: a failing callback does not affect processing of the REPLY, and on Hiero the callback is skipped when the source connector cannot prepay its gas. Under the recommended policy, a CONNECTOR_NOT_FOUND or CONNECTOR_UNDERFUNDED reply slashes the source connector.",
@@ -828,7 +849,7 @@
       "phase": "close",
       "label": "complete",
       "title": "Round trip complete",
-      "plain": "A message went to another ledger, ran there, and its answer came back. Each leg carried a proof of the other ledger's own consensus, checked on arrival by the channel's verifier, with no intermediary network or bridge validator set in the middle.",
+      "plain": "A message went to another ledger, ran there, and its answer came back. Each leg carried a proof of the other ledger's own consensus, checked on arrival by the channel's verifier: proofs instead of a bridge.",
       "protocol": "Two bundles, two proofs, two verifications, one reply. The application trusted its own ledger's consensus and CLPR Service, the channel's verifier, the peer ledger's consensus and CLPR Service, and the remote application. Delivery also depended on at least one honest endpoint on each side and a connector that pays.",
       "lit": [
         "appA",
@@ -864,7 +885,9 @@
       "n": 1,
       "phase": "queue",
       "label": "sendMessage()",
+      "labelPlain": "send",
       "title": "The EVM application calls sendMessage on its CLPR Service",
+      "titlePlain": "The EVM application asks its CLPR Service to send a message",
       "plain": "The same call, started from the other side. The application on the EVM ledger hands the four things (channel, connector, recipient, message) to its CLPR Service contract and gets back a message id.",
       "protocol": "The EVM application calls sendMessage on the CLPR Service contract, with the Hiero application's address as the target application. The CLPR Service sets the sender to the caller's address and returns the message id.",
       "lit": [
@@ -990,7 +1013,7 @@
       "phase": "queue",
       "label": "enqueue",
       "title": "Message stored, running hash chained, next id advanced",
-      "plain": "The message is written into the outbound queue and folded into the running hash, exactly as on the Hiero side. The CLPR Service here is an ordinary contract, and the reference contracts also emit a log of the send that anyone can read.",
+      "plain": "The message is written into the outbound queue and folded into the running hash, exactly as on the Hiero side. The CLPR Service here is an ordinary contract.",
       "protocol": "The DATA message is appended under the next message id, its running hash is chained over its canonical protobuf payload bytes, and the next message id advances, as on every ledger: both sides store and hash the same encoding. The reference contracts also emit an event for the send.",
       "lit": [
         "svcB",
@@ -1031,13 +1054,13 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/bundle-aggregation.md",
-          "label": "QBFT ledger bundle aggregation"
+          "label": "Besu bundle aggregation"
         },
         {
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
         },
         {
           "doc": "repo",
@@ -1051,7 +1074,9 @@
       "n": 8,
       "phase": "prove",
       "label": "gRPC open",
+      "labelPlain": "sync opens",
       "title": "A sync stream opens and BundleRequests are exchanged",
+      "titlePlain": "A sync stream opens and each side says what it has received",
       "plain": "One sync session, with each side saying what it has already received. The transport does not care which way the message is going.",
       "protocol": "A sync cycle is one new bidirectional gRPC stream for one channel, opened by an initiator to an endpoint chosen from the peer manifest. Each side first sends a BundleRequest with its received message id, its channel status, the id of the trust anchor it holds and the manifest version it holds; each then answers the other with at most one bundle. Under the specification the stream runs over TLS when the responder's manifest entry carries a certificate, in plaintext otherwise, with no fallback and no client certificate; the reference endpoint serves it in plaintext. The request is unproven: it only shapes the bundle and never changes state.",
       "lit": [
@@ -1059,6 +1084,11 @@
         "epB"
       ],
       "refs": [
+        {
+          "doc": "endpointSync",
+          "anchor": "1-purpose-and-roles",
+          "label": "Endpoint sync §1"
+        },
         {
           "doc": "endpointSync",
           "anchor": "3-exchange",
@@ -1081,7 +1111,9 @@
       "n": 9,
       "phase": "prove",
       "label": "gRPC send",
+      "labelPlain": "bundle sent",
       "title": "The BundleResponse with the QBFT proof travels to the Hiero endpoint",
+      "titlePlain": "The bundle with the QBFT proof travels to the Hiero endpoint",
       "plain": "The bundle and its proof travel down the open stream to an endpoint of the Hiero ledger, one of its consensus nodes.",
       "protocol": "A BundleResponse carries one opaque bundle: the proven queue metadata, a contiguous run of messages, and the proof over the state of one sealed block.",
       "lit": [
@@ -1161,7 +1193,7 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
         },
         {
           "doc": "repo",
@@ -1198,7 +1230,7 @@
           "doc": "repo",
           "id": "clpr-spec",
           "path": "ledgers/besu/ledger.md",
-          "label": "QBFT ledger specification"
+          "label": "Besu ledger specification"
         }
       ]
     },
@@ -1264,6 +1296,7 @@
       "n": 16,
       "phase": "cross",
       "label": "onClprMessage()",
+      "labelPlain": "application called",
       "title": "The Hiero application receives the message and answers it",
       "plain": "The Hiero application receives the message and returns its answer. This is the crossing point for this direction.",
       "protocol": "The native CLPR Service calls the contract's onClprMessage with the channel id, the sender and the message data. A call that succeeds gives SUCCESS, with its returned bytes as the reply; a failed call, or return data that is not bytes, gives APPLICATION_ERROR with empty reply data. A gas budget of zero gives APPLICATION_ERROR with no call and no charge.",
@@ -1427,8 +1460,9 @@
       "n": 22,
       "phase": "return",
       "label": "submitBundle()",
+      "labelPlain": "bundle submitted",
       "title": "The reply bundle lands on the EVM CLPR Service",
-      "plain": "The reply is submitted on this ledger as an ordinary transaction. The reference contracts log an event when a bundle is processed in full.",
+      "plain": "The reply is submitted on this ledger as an ordinary transaction.",
       "protocol": "Any account may call submitBundle with the channel id and the bundle. The reference contracts emit an event when the bundle is processed in full.",
       "lit": [
         "epB",
@@ -1458,6 +1492,7 @@
       "n": 23,
       "phase": "return",
       "label": "verifyBundle()",
+      "labelPlain": "proof verified",
       "title": "The verifier checks the threshold signature and the Merkle paths",
       "plain": "The verifier checks the Hiero nodes' joint signature and the proof paths against the signing key on record for this channel. If the network's roster has changed since, the bundle also proves the chain of keys from the recorded one to the new one. The endpoints that carried the bundle are trusted for none of it.",
       "protocol": "The CLPR Service calls the channel's verifier with the bundle, the stored trust anchor and the channel context; the call is read-only and the verifier keeps no per-channel state. Under the hinTS proof scheme the trust anchor names one hinTS verification key. The verifier checks the Merkle paths to the block root of the channel record, the last message and, when present, the endpoint manifest; the earlier messages are bound by the running hash. It checks the threshold signature on that root, which counts only from nodes holding more than half of the consensus weight. A bundle signed under a later key carries a provenance chain, each key signed by its predecessor; the verifier then returns a trust anchor change, stored before any message is processed. It returns the queue metadata, the messages, and the last message's id and running hash.",
@@ -1466,6 +1501,11 @@
         "verB"
       ],
       "refs": [
+        {
+          "doc": "verifierIface",
+          "anchor": "1-verifier-contracts-and-trust-anchors",
+          "label": "Verifier interface §1"
+        },
         {
           "doc": "verifierIface",
           "anchor": "3-verifybundle",
@@ -1541,6 +1581,7 @@
       "n": 26,
       "phase": "close",
       "label": "onClprResponse()",
+      "labelPlain": "called back",
       "title": "The EVM application is called back",
       "plain": "The original contract is called back with the status and the other side's answer, closing the loop.",
       "protocol": "The CLPR Service calls onClprResponse on the original sender with the message id, the status and the reply data, but only if the sender is a contract. The call is best effort: a revert is ignored and the reply stays delivered. Under the recommended charging, the source connector pays for the gas the callback used; a failed charge is not slashed.",
@@ -1572,7 +1613,7 @@
       "phase": "close",
       "label": "delivered",
       "title": "Reply delivered; the original message deleted",
-      "plain": "The original message is deleted from the outbound queue now that its reply has arrived. In the reference contracts one transaction does all of it: it removes the message, calls the sending contract back, then announces the delivery on-chain.",
+      "plain": "The original message is deleted from the outbound queue now that its reply has arrived.",
       "protocol": "The matched DATA message, kept past acknowledgement as the ordering reference, is deleted when its REPLY is processed. The reference contracts do this in the same transaction as the callback, in this order: they delete the queue entry, call onClprResponse, then emit a delivery event.",
       "lit": [
         "svcB",

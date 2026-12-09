@@ -2,6 +2,68 @@
 
 Newest first. Each sync entry lists the upstream commit range it was reviewed against.
 
+## 2026-12-09 - second audit, judged against the pinned code
+
+Upstream: no change; same pins. A second audit judged all 48 explainer sections against the pinned
+specification and code: 44 report lines, of which 27 were fixed, 16 rejected with the passage or
+standing rule that backs the page, and 1 kept by design.
+
+- Over-general prose corrected: the reply callback rule, the QBFT verifiers, a refused payment
+  (the message fails and the connector can be slashed), the EVM charging rule, the ordering
+  violation's MAY case, the brand donation ("if the lab proposal was accepted"), and the trust anchor
+  label in the who-lives-where figure.
+- New or corrected `impl` callouts: the EVM contracts compare trust anchors by bytes, their verifier
+  for Hiero bundles links keys through the WRAPS proof, they apply the payload limit to every message
+  and queue a reply of any size; a wrong running-hash clause was removed.
+- Self-describing lines removed (the failures simulation's source text, a sentence about the page).
+- Kept by rule: "Specified by HIP-1535" (judged against HIP-1535 and its live check), the snapshot
+  notice, and the pinned commits in the developer page's source lines (D3).
+- Ambiguity to raise upstream: the overview says the administrator admits endpoints and cannot open
+  channels, while CLPR Service §3.2 lets it add an endpoint directly and §2.2 lets any caller open a
+  channel.
+
+## 2026-12-08 - full content audit
+
+Upstream: no change; audited against the same pins. 65 inputs judged, 55 findings; 2 rejected
+after re-reading upstream, 11 volatile-detail findings left for a separate pass.
+
+- Missing refs added for statements that were true but uncited: developers endpoints, queue, API,
+  security, evolution; general extend and who; journey steps 8, 13 and 23; the state proof figure.
+- Overstatements narrowed: the endpoint "dry-runs each bundle before submitting it"; endpoints find
+  each other through manifests (not "only"); the verifier caption, the commit and reveal takeaway,
+  journey step 28, "can be slashed", the administrator "closes channels" (not "emergency brake").
+- Drifted text corrected: the Hiero built-in verifiers check Hiero bundles and two QBFT proof
+  schemes; the endpoint builds proofs for ledgers that reach consensus with QBFT; the sync cycle
+  says why a normal bundle fails; the comparison lead says "intermediary trust layer"; the footer's
+  "Native Hiero integration" link is gone; Avalanche's CLPR Service is "Not specified".
+- Non-neutral wording removed: "something many bridges rely on" and "the pair that matters most to
+  many organisations"; the money section no longer cites an archive-only stake claim.
+- The general page's journey uses plain step names (`labelPlain`, `titlePlain` in `journey.json`);
+  the developer page keeps the function names.
+- The writing guide's own definitions of state proof and reply are corrected, and rule text that
+  names a retired phrase carries `vocab-allow`, which the audit input now honours.
+- The website's Verifier card draws the trust anchor at the CLPR Service, which passes it with the
+  proof.
+- Ledgers keep the names upstream gives them (decision D25): Besu is named in the ledger rows, the
+  catalog, the general page, two figures and the reference labels; QBFT names a proof type only.
+- Volatile detail deleted (Keep it stable): the storage-layout CI note, "built with Foundry", the
+  manifest entry's address shape, the processing step count and step numbers, the sync cycle's
+  step order, the reference contracts' events in the journey, the hash name and seed in the running
+  hash text, and the byte widths in the `target_application` gotcha. The developer page keeps the
+  specification's function and field names.
+
+## 2026-12-08 - release candidates are a valid implementation target
+
+Upstream: no change; all pins are current (clpr-spec@da68222, clpr-smart-contracts@1c558a4,
+clpr-endpoint@2747dc0, governance@5251371, org-profile@d8987e9).
+
+- CLIP-0001 §6.5 rule 1 says implementations target final versions or release candidates; the
+  site said final versions only → general "Where CLPR lives", developers "How the specification
+  evolves", the specification row in `catalog.json`. A `retiredVocab` entry stops the old wording
+  returning.
+- Ambiguities to raise upstream: the specification README still says "Implementations target a
+  final version, never `main`", which disagrees with the CLIP-0001 rule it links to.
+
 ## 2026-11-28 - re-base on the reorganised specification, and whole-repository audit
 
 Upstream: clpr-spec 945082d → da68222 (1 commit), org-profile 528e9c0 → d8987e9 (1 commit).

@@ -1,12 +1,12 @@
 ---
 /** What a state proof is made of: the signature of enough of the validators on one summary of the ledger (as the Hiero and EVM proof schemes do), plus the path from that summary down to one line. Draws from Overview §1 and §7 (each ledger verifies the other's state proofs directly; a state proof shows that data is part of a ledger's committed state) and Bundle §4 (what a proof scheme proves, under the trust anchor). How the signature and path are built is each ledger's proof scheme. */
 import Figure from '@kse/components/Figure.astro';
-import { overview, bundle } from '../../../lib/sources';
+import { overview, bundle, pinned } from '../../../lib/sources';
 ---
 <Figure
   lead="Signature plus path."
   caption="In the proof schemes specified so far, enough of the validators sign one summary of the whole ledger; the path shows that one particular line is inside that summary. Together they let a stranger check a line without trusting any one computer. Other proof schemes are possible; CLPR does not depend on one."
-  source={[{ label: 'Overview §1', href: overview('1-purpose') }, { label: 'Overview §7', href: overview('7-vocabulary') }, { label: 'Bundle §4', href: bundle('4-proof-requirements') }]}
+  source={[{ label: 'Overview §1', href: overview('1-purpose') }, { label: 'Overview §7', href: overview('7-vocabulary') }, { label: 'Bundle §4', href: bundle('4-proof-requirements') }, { label: 'Hiero ledger specification', href: pinned('clpr-spec', 'ledgers/hiero/ledger.md') }, { label: 'QBFT proof scheme: header', href: pinned('clpr-spec', 'ledgers/besu/proof-schemes/qbft-header.md') }]}
   kind="spec"
   minWidth={760}
 >

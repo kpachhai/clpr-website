@@ -49,7 +49,7 @@ src/
   pages/index.astro          mounts general.mdx
   pages/developers.astro     mounts developers.mdx
   styles/site-theme.css      the website's theme: the engine's tokens redefined for light and dark
-checks/                      the site's own gates: check-data, check-detail, check-links, and browser/check-diagram-text
+checks/                      the site's own gates: check-data, check-spec-detail and browser/theme-preload
 embed.mjs                    builds the pages into the website's public/plumbing/
 (knowledge-site-engine)      the npm package that supplies the base layout, Section, Callout, Figure, Refs and the
                              other generic components, the shared styles, and every `kse` command: sync-upstream,

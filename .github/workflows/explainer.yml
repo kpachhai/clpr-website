@@ -23,4 +23,10 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter clpr-explainer exec playwright install --with-deps chromium
+      # The anchor and data checks read the upstream repositories, at the commits the site is pinned to.
+      - name: Fetch the upstream repositories at their pinned commits
+        working-directory: explainer
+        run: |
+          pnpm run sync:status > /dev/null
+          node -e "for (const s of require('./src/data/sources.json').sources) require('node:child_process').execFileSync('git', ['-C', '.upstream/' + s.id, 'checkout', '--quiet', '--detach', s.commit], { stdio: 'inherit' })"
       - run: pnpm --filter clpr-explainer run verify

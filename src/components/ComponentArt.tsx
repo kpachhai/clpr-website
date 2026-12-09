@@ -104,17 +104,17 @@ function EndpointsArt() {
 
 function VerifierArt() {
   const id = "component-verifier";
-  // The CLPR Service (star) passes the proof and the stored trust anchor to its Verifier, which returns the verified content.
+  // The CLPR Service (star) keeps the trust anchor with the Channel and passes it, with the proof, to its Verifier, which returns the verified content.
   const service = { x: 52, y: 96 };
   const verifier = { x: 218, y: 96 };
-  const anchor = { x: 218, y: 34 };
+  const anchor = { x: 52, y: 34 };
   const inbound = { from: { x: service.x + 18, y: service.y - 6 }, to: { x: verifier.x - 14, y: verifier.y - 6 }, bow: -0.14 };
   const outbound = { from: { x: verifier.x - 14, y: verifier.y + 6 }, to: { x: service.x + 18, y: service.y + 6 }, bow: -0.14 };
   return (
     <Art id={id}>
       <Bundle {...inbound} strands={6} spread={0.04} seed={7} />
       <Bundle {...outbound} tone="pink" strands={6} spread={0.04} seed={8} />
-      <Bundle from={{ x: anchor.x, y: anchor.y + 10 }} to={{ x: verifier.x, y: verifier.y - 14 }} tone="warm" strands={4} spread={0.08} opacity={0.4} seed={9} />
+      <Bundle from={{ x: anchor.x, y: anchor.y + 10 }} to={{ x: service.x, y: service.y - 18 }} tone="warm" strands={4} spread={0.08} opacity={0.4} seed={9} />
       <Star id={id} tone="violet" r={18} x={service.x} y={service.y} />
       <path
         d={`M${verifier.x} ${verifier.y - 14}L${verifier.x + 14} ${verifier.y}L${verifier.x} ${verifier.y + 14}L${verifier.x - 14} ${verifier.y}Z`}

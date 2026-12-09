@@ -37,7 +37,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `ledgerConfig#3-throttles` | BundleVerify.astro; SyncCycle.astro; dev §bundles; dev §identity; failures.json cases[big]; journey step 2 |
 | `ledgerConfig#4-protocol-version` | dev §evolution; dev §identity; open.json open[protocol-version-setup] |
 | `ledgerConfig#5-configuration-propagation` | dev §queue |
-| `ledgerConfig#51-configupdate` | TwoManifests.astro |
+| `ledgerConfig#51-configupdate` | TwoManifests.astro; dev §endpoints |
 | `ledgerConfig#52-sending` | BundleVerify.astro; dev §verify; journey step 5 |
 | `ledgerConfig#53-receiving` | BundleVerify.astro; dev §verify |
 
@@ -49,15 +49,15 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `2-endpoint-manifest` | catalog.json components[epA]; dev §endpoints |
 | `3-local-manifest` | ProvenManifest.astro; TwoManifests.astro; dev §endpoints |
 | `4-peer-manifest` | BundleVerify.astro; ProvenManifest.astro; TwoManifests.astro; dev §endpoints; failures.json cases[rotate] |
-| `5-manifest-proofs` | ProvenManifest.astro; TwoManifests.astro; dev §endpoints |
-| `6-endpoint-discovery` | PrivateNetworkDial.astro; SyncCycle.astro |
+| `5-manifest-proofs` | ProvenManifest.astro; TwoManifests.astro; dev §endpoints; general §extend |
+| `6-endpoint-discovery` | PrivateNetworkDial.astro; SyncCycle.astro; dev §endpoints |
 
 ## clpr-spec/protocol/channel-setup.md (Channel setup)
 
 | Heading anchor | Site locations |
 |---|---|
 | `channelSetup#1-channel-identity` | CommitReveal.astro; CommitRevealRegistration.astro; MeshOfPairs.astro; StarOfPairs.astro; cast.json cast[Channel]; dev §channels; general §shapes |
-| `channelSetup#2-registration` | CommitReveal.astro; CommitRevealRegistration.astro; dev §channels; dev §layers |
+| `channelSetup#2-registration` | CommitReveal.astro; CommitRevealRegistration.astro; dev §channels; dev §layers; general §extend |
 | `channelSetup#21-registerchannel` | CommitReveal.astro; CommitRevealRegistration.astro |
 | `channelSetup#22-completechannel` | CommitReveal.astro; CommitRevealRegistration.astro; CompleteChannelStores.astro |
 | `channelSetup#3-channel-context` | CompoundPeerIdentity.astro; TrustAnchor.astro |
@@ -70,10 +70,10 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | Heading anchor | Site locations |
 |---|---|
 | `connectorSetup#1-connector-identity` | BilateralConnector.astro; CommitReveal.astro; ConnectorTwoJobs.astro; WhoPicksWhom.astro; catalog.json components[conB]; dev §connectors; general §cast; general §money; journey step 4 |
-| `connectorSetup#2-registration` | CommitReveal.astro; dev §connectors |
-| `connectorSetup#3-connectors-on-both-ledgers` | BilateralConnector.astro; CommitReveal.astro; ConnectorTwoJobs.astro; cast.json cast[Connector]; dev §connectors; failures.json cases[nf]; general §money |
-| `connectorSetup#4-authorization-of-outbound-messages` | BilateralConnector.astro; ConnectorTwoJobs.astro; WhoPicksWhom.astro; dev §connectors; general §money; journey step 4; roles.json scenarios[connector-withdrawal] |
-| `connectorSetup#5-removal` | CommitReveal.astro; catalog.json components[conB]; dev §operate; roles.json scenarios[connector-withdrawal] |
+| `connectorSetup#2-registration` | CommitReveal.astro; catalog.json components[conB]; dev §connectors |
+| `connectorSetup#3-connectors-on-both-ledgers` | BilateralConnector.astro; CommitReveal.astro; ConnectorTwoJobs.astro; cast.json cast[Connector]; dev §connectors; failures.json cases[nf]; general §extend; general §money |
+| `connectorSetup#4-authorization-of-outbound-messages` | BilateralConnector.astro; ConnectorTwoJobs.astro; WhoPicksWhom.astro; dev §connectors; general §money; general §who; journey step 4; roles.json scenarios[connector-withdrawal] |
+| `connectorSetup#5-removal` | CommitReveal.astro; catalog.json components[conB]; dev §operate; general §who; roles.json scenarios[connector-withdrawal] |
 
 ## clpr-spec/protocol/messaging.md (Messaging)
 
@@ -81,13 +81,13 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 |---|---|
 | `1-message-types` | VerifiedMeans.astro; cast.json cast[Message]; dev §queue; general §limits; general §shapes; journey step 1 |
 | `2-message-identifiers-and-queue` | BundleVerify.astro; Ordering.astro; QueueWindow.astro; VerifiedMeans.astro; dev §channels; dev §queue; general §running-hash; journey step 18 |
-| `3-payload-encoding` | BundleVerify.astro; RunningHashChain.astro; dev §queue; journey step 6 |
+| `3-payload-encoding` | BundleVerify.astro; RunningHashChain.astro; dev §queue; dev §security; journey step 6 |
 | `4-running-hash` | BundlePrefixAnchor.astro; BundleVerify.astro; QueueWindow.astro; RunningHashChain.astro; VerifiedMeans.astro; cast.json cast[Running hash]; dev §queue; general §lives; general §running-hash; journey step 6 |
 | `5-enqueue` | BilateralConnector.astro; FourLayerStack.astro; SendAndTwoCallbacks.astro; WhoPicksWhom.astro; dev §api; dev §queue; dev §verify; failures.json cases[big]; journey step 1; journey step 2; journey step 3; journey step 5; journey step 6 |
-| `6-delivery-to-the-application` | BilateralConnector.astro; BundleVerify.astro; ChecksEffectsDispatch.astro; SendAndTwoCallbacks.astro; VerifierVsService.astro; cast.json cast[Application]; dev §api; dev §verify; failures.json cases[app]; general §journey; journey step 15; journey step 16; journey step 26 |
+| `6-delivery-to-the-application` | BilateralConnector.astro; BundleVerify.astro; ChecksEffectsDispatch.astro; SendAndTwoCallbacks.astro; VerifierVsService.astro; cast.json cast[Application]; catalog.json components[appB]; dev §api; dev §verify; failures.json cases[app]; general §journey; journey step 15; journey step 16; journey step 26 |
 | `7-replies` | BundleVerify.astro; FailureTriage.astro; SendAndTwoCallbacks.astro; TwoConfirmations.astro; cast.json cast[Message]; dev §api; dev §verify; dev §why; failures.json cases[app]; general §failures; general §journey; general §patterns; journey step 18; journey step 26 |
 | `8-response-ordering` | BundleVerify.astro; FailureTriage.astro; Ordering.astro; TwoConfirmations.astro; dev §ordering; dev §verify; failures.json cases[order]; general §failures; general §patterns; journey step 18; journey step 25 |
-| `9-acknowledgement` | BundleVerify.astro; Ordering.astro; QueueWindow.astro; TwoConfirmations.astro; dev §ordering; dev §verify; journey step 19; journey step 27 |
+| `9-acknowledgement` | BundleVerify.astro; Ordering.astro; QueueWindow.astro; TwoConfirmations.astro; dev §ordering; dev §queue; dev §verify; journey step 19; journey step 27 |
 
 ## clpr-spec/protocol/bundle.md (Bundle)
 
@@ -102,7 +102,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 
 | Heading anchor | Site locations |
 |---|---|
-| `verifierIface#1-verifier-contracts-and-trust-anchors` | EndpointCarriesProof.astro; SendAndTwoCallbacks.astro; SixDifferences.astro; TrustAnchor.astro; VerifierIo.astro; VerifierVsService.astro; WhoLivesWhere.astro; cast.json cast[Trust anchor]; cast.json cast[Verifier contract]; catalog.json components[verB]; dev §layers; dev §verifiers; general §different; general §extend; general §lives; general §proof |
+| `verifierIface#1-verifier-contracts-and-trust-anchors` | EndpointCarriesProof.astro; SendAndTwoCallbacks.astro; SixDifferences.astro; TrustAnchor.astro; VerifierIo.astro; VerifierVsService.astro; WhoLivesWhere.astro; cast.json cast[Trust anchor]; cast.json cast[Verifier contract]; catalog.json components[verB]; dev §layers; dev §verifiers; general §different; general §extend; general §lives; general §proof; journey step 13; journey step 23 |
 | `verifierIface#2-verifyconfig` | CommitReveal.astro; CompleteChannelStores.astro; open.json open[config-proof-scope] |
 | `verifierIface#3-verifybundle` | BuggyVsLyingVerifier.astro; BundleVerify.astro; EndpointCarriesProof.astro; TrustAnchor.astro; VerifierIo.astro; VerifierVsService.astro; dev §verifiers; dev §verify; journey step 13; journey step 23 |
 | `verifierIface#4-trust-anchor-changes` | BundleVerify.astro; TrustAnchor.astro; VerifierIo.astro; cast.json cast[Trust anchor]; dev §glossary; dev §verifiers; general §proof; journey step 12; journey step 13; journey step 23 |
@@ -113,8 +113,8 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | Heading anchor | Site locations |
 |---|---|
 | `1-channel-status` | BundleVerify.astro; ChannelVsSyncdata.astro; CommitReveal.astro; dev §channels; roles.json scenarios[compromised-verifier] |
-| `2-bundle-processing` | BundleVerify.astro; CommitReveal.astro; FailureTriage.astro; JourneyWhereStepsRun.astro; Ordering.astro; SyncCycle.astro; TrustAnchor.astro; VerifierIo.astro; VerifierVsService.astro; dev §journey; dev §verify; failures.json cases[big]; failures.json cases[replay]; failures.json cases[tamper]; general §failures; general §journey; general §lives; general §running-hash; journey step 12; journey step 14; journey step 19; journey step 22; journey step 24 |
-| `3-progress` | BundleVerify.astro; SyncCycle.astro; TrustAnchor.astro; dev §bundles; dev §verify; failures.json cases[replay]; general §running-hash; journey step 11; journey step 14; journey step 24 |
+| `2-bundle-processing` | BundleVerify.astro; CommitReveal.astro; FailureTriage.astro; JourneyWhereStepsRun.astro; Ordering.astro; SyncCycle.astro; TrustAnchor.astro; VerifierIo.astro; VerifierVsService.astro; dev §endpoints; dev §journey; dev §verify; failures.json cases[big]; failures.json cases[replay]; failures.json cases[tamper]; general §failures; general §journey; general §lives; general §running-hash; journey step 12; journey step 14; journey step 19; journey step 22; journey step 24 |
+| `3-progress` | BundleVerify.astro; SyncCycle.astro; TrustAnchor.astro; dev §bundles; dev §endpoints; dev §verify; failures.json cases[replay]; general §running-hash; journey step 11; journey step 14; journey step 24 |
 | `4-status-transitions` | BundleVerify.astro; Ordering.astro; TwoSidedClose.astro |
 | `5-closing-and-draining` | BundleVerify.astro; TwoSidedClose.astro; dev §channels; dev §recovery; general §who |
 | `6-pause-and-resume` | BundleVerify.astro; FailureTriage.astro; Ordering.astro; dev §ordering; dev §verify; failures.json cases[order]; general §failures; journey step 25; open.json open[undrained-replies] |
@@ -123,7 +123,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 
 | Heading anchor | Site locations |
 |---|---|
-| `endpointSync#1-purpose-and-roles` | EndpointLoop.astro; PrivateToPublic.astro; SyncCycle.astro; cast.json cast[Endpoint]; dev §endpoints; dev §sync; general §shapes |
+| `endpointSync#1-purpose-and-roles` | EndpointLoop.astro; PrivateToPublic.astro; SyncCycle.astro; cast.json cast[Endpoint]; dev §endpoints; dev §sync; general §shapes; journey step 8 |
 | `endpointSync#2-transport` | EndpointLoop.astro; EndpointTwoLanes.astro; PrivateToPublic.astro; SyncCycle.astro; catalog.json components[wire]; dev §endpoints; dev §implementations; dev §sync; journey step 8 |
 | `endpointSync#3-exchange` | EndpointLoop.astro; PullNotPush.astro; SyncCycle.astro; catalog.json components[wire]; dev §endpoints; dev §sync; journey step 8 |
 | `endpointSync#31-messages` | SyncCycle.astro; general §lives |
@@ -165,7 +165,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `23-initialization-and-kill-switch` | dev §identity |
 | `25-closing-a-channel` | CommitReveal.astro; dev §channels; dev §recovery |
 | `3-endpoint-admission` | ProvenManifest.astro |
-| `32-registration-and-admission` | dev §endpoints; ledgers.json ledgers[qbft] |
+| `32-registration-and-admission` | dev §endpoints; general §proof; ledgers.json ledgers[qbft] |
 | `33-roster-derived-manifest` | catalog.json components[epA] |
 | `4-configuration-parameters` | dev §bundles; dev §identity |
 | `5-bundle-submission` | BundleVerify.astro; SyncCycle.astro; dev §verify |
@@ -173,7 +173,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `52-checks-before-submitting` | EndpointLoop.astro; SyncCycle.astro; TrustAnchor.astro; dev §bundles; dev §endpoints; dev §sync; journey step 10; journey step 11; journey step 21 |
 | `53-peer-selection` | SyncCycle.astro; dev §endpoints |
 | `6-security-considerations` | dev §security |
-| `61-verifier-choice` | BuggyVsLyingVerifier.astro; SafetyVsLiveness.astro; TrustAnchor.astro; TrustList.astro; cast.json cast[Verifier contract]; catalog.json components[epB]; catalog.json components[verB]; dev §channels; dev §extend; dev §model; dev §recovery; dev §verifiers; general §limits; general §proof; general §who |
+| `61-verifier-choice` | BuggyVsLyingVerifier.astro; SafetyVsLiveness.astro; TrustAnchor.astro; TrustList.astro; cast.json cast[Verifier contract]; catalog.json components[epB]; catalog.json components[verB]; dev §channels; dev §extend; dev §model; dev §recovery; dev §verifiers; general §extend; general §limits; general §money; general §proof; general §who |
 | `62-finality` | PhantomMessage.astro; dev §verifiers; general §limits; patterns.json channelChoice |
 | `63-endpoint-admission` | dev §endpoints; general §failures; general §who |
 | `64-reentrancy-and-external-calls` | ChecksEffectsDispatch.astro; dev §security |
@@ -187,8 +187,8 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 
 | Heading anchor | Site locations |
 |---|---|
-| `1-connector-stake` | ConnectorTwoJobs.astro; catalog.json components[conB]; general §different; general §money; open.json open[stake-sizing]; roles.json scenarios[connector-withdrawal] |
-| `2-slashing-and-bans` | ConnectorTwoJobs.astro; dev §model; dev §verify; general §failures; general §lives |
+| `1-connector-stake` | ConnectorTwoJobs.astro; catalog.json components[conB]; general §different; general §money; general §who; open.json open[stake-sizing]; roles.json scenarios[connector-withdrawal] |
+| `2-slashing-and-bans` | ConnectorTwoJobs.astro; dev §api; dev §model; dev §verify; general §failures; general §lives |
 | `21-when-a-connector-is-slashed` | BilateralConnector.astro; BundleVerify.astro; FailureTriage.astro; dev §connectors; failures.json cases[app]; failures.json cases[nf]; failures.json cases[uf]; general §money; journey step 15; journey step 26; journey step 4 |
 | `22-penalty` | catalog.json components[conB]; dev §connectors; failures.json cases[uf]; general §money |
 | `23-proceeds` | failures.json cases[nf]; general §money |
@@ -209,6 +209,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `clpr-relay-app/src/main/java/org/hiero/clpr/relay/app/ProofType.java` | ledgers.json ledgers[avalanche]; ledgers.json ledgers[ethereum]; ledgers.json ledgers[qbft]; ledgers.json ledgers[tempo] |
 | `clpr-relay-app/src/main/resources/relay-config-example.yaml` | catalog.json components[epB] |
 | `clpr-relay-core/src/main/java/org/hiero/clpr/relay/core/BundleTrimmer.java` | EndpointTwoLanes.astro |
+| `clpr-relay-evm/src/main/java/org/hiero/clpr/relay/evm/EthereumPosProofCodec.java` | ledgers.json ledgers[ethereum] |
 | `clpr-relay-grpc-client/src/main/java/org/hiero/clpr/relay/grpc/client/ClprEndpointClient.java` | EndpointTwoLanes.astro; dev §implementations; dev §sync |
 | `clpr-relay-grpc-server/src/main/java/org/hiero/clpr/relay/grpc/server/ClprSyncService.java` | catalog.json components[wire] |
 | `clpr-relay-grpc-server/src/main/java/org/hiero/clpr/relay/grpc/server/ClprSyncSession.java` | EndpointTwoLanes.astro; dev §implementations |
@@ -237,6 +238,7 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `src/logic/BundleLogic.sol` | dev §security |
 | `src/logic/ChannelLogic.sol` | CommitReveal.astro |
 | `src/logic/MessagingLogic.sol` | journey step 6 |
+| `src/verifiers/evm` | general §extend |
 | `src/verifiers/evm/avalanche/MockAvalancheVerifier.sol` | ledgers.json ledgers[avalanche] |
 | `src/verifiers/evm/ethereum/EthMainnetVerifier.sol` | ledgers.json ledgers[ethereum] |
 | `src/verifiers/evm/ethereum/README.md` | ledgers.json ledgers[ethereum] |
@@ -259,16 +261,16 @@ and `developers.mdx`; `file.json key[id]` is a data row; `journey step N` is a s
 | `ledgers/besu/ledger.md` | EvmRouterModules.astro; TwoStateTrees.astro; general §extend; journey step 12; journey step 13; journey step 20; journey step 23; journey step 24; journey step 7; ledgers.json ledgers[qbft] |
 | `ledgers/besu/proof-schemes/qbft-contract.md` | journey step 12; journey step 23 |
 | `ledgers/besu/proof-schemes/qbft-epoch.md` | dev §verifiers |
-| `ledgers/besu/proof-schemes/qbft-header.md` | journey step 12; journey step 20; journey step 23; journey step 7 |
+| `ledgers/besu/proof-schemes/qbft-header.md` | StateProofAnatomy.astro; journey step 12; journey step 20; journey step 23; journey step 7 |
 | `ledgers/evm/ledger-family.md` | CommitReveal.astro; SendAndTwoCallbacks.astro; dev §api; dev §channels; journey step 1; journey step 12; journey step 15; journey step 16; journey step 22; journey step 26; journey step 4 |
 | `ledgers/evm/verifier-api.md` | journey step 13; journey step 23; ledgers.json ledgers[qbft] |
 | `ledgers/hiero/bundle-aggregation.md` | catalog.json components[epA]; journey step 20; journey step 21; journey step 7; journey step 9 |
-| `ledgers/hiero/ledger.md` | CommitReveal.astro; SendAndTwoCallbacks.astro; catalog.json components[epA]; catalog.json components[svcA]; catalog.json components[verB]; dev §api; dev §endpoints; dev §identity; dev §implementations; general §failures; journey step 1; journey step 11; journey step 15; journey step 16; journey step 22; journey step 26; journey step 4; journey step 7; ledgers.json ledgers[hiero] |
+| `ledgers/hiero/ledger.md` | CommitReveal.astro; SendAndTwoCallbacks.astro; StateProofAnatomy.astro; catalog.json components[epA]; catalog.json components[svcA]; catalog.json components[verB]; dev §api; dev §endpoints; dev §identity; dev §implementations; general §failures; journey step 1; journey step 11; journey step 15; journey step 16; journey step 22; journey step 26; journey step 4; journey step 7; ledgers.json ledgers[hiero] |
 | `ledgers/hiero/proof-schemes/hints-wraps.md` | TwoStateTrees.astro; dev §verifiers; ledgers.json ledgers[hiero]; open.json open[hints-wraps-parameters] |
-| `ledgers/hiero/proof-schemes/hints.md` | TwoStateTrees.astro; journey step 13; journey step 20; journey step 21; journey step 23; journey step 7; journey step 9; ledgers.json ledgers[hiero] |
+| `ledgers/hiero/proof-schemes/hints.md` | TwoStateTrees.astro; dev §verifiers; journey step 13; journey step 20; journey step 21; journey step 23; journey step 7; journey step 9; ledgers.json ledgers[hiero] |
 | `ledgers/README.md` | FourKinds.astro; SpecDocumentMap.astro; TrustAnchor.astro; cast.json cast[Ledger]; catalog.json components[spec]; catalog.json components[verB]; dev §extend; dev §verifiers; general §extend; general §journey; ledgers.json ledgers[qbft] |
 | `LICENSE.md` | catalog.json components[spec]; general §lives |
-| `protocol/open-issues.md` | general §limits |
+| `protocol/open-issues.md` | dev §evolution; general §limits |
 | `README.md` | SpecDocumentMap.astro; catalog.json components[spec]; dev §evolution; general §lives |
 | `releases/v0.2.md` | catalog.json components[spec]; dev §evolution; dev §implementations |
 

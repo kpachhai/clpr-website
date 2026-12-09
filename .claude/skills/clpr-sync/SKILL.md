@@ -24,8 +24,8 @@ What a run produces, in order: a drift report (the `clpr-drift` skill); edits to
 `src/content/*.mdx`, `src/data/*.json` and simulations where the upstream text changed; moved pins
 in `sources.json`; passing checks (`pnpm run verify`); an audit of the changed sections (the
 `clpr-audit` skill) with zero drifted and zero unsupported findings; a `CHANGELOG.md` entry; and,
-when asked, one DCO-signed commit and a pull request. If nothing upstream moved, the run ends at
-the report. Three skills, one that edits: `clpr-drift` reports what moved, `clpr-audit` reports
+when asked, one DCO-signed commit and a pull request. If nothing upstream moved, the run ends
+after step 1b: local edits audited and `lastChecked` set to today. Three skills, one that edits: `clpr-drift` reports what moved, `clpr-audit` reports
 whether the site still matches the pins, and only this skill changes files or pins.
 
 ## 0. Ground rules
@@ -52,7 +52,7 @@ whether the site still matches the pins, and only this skill changes files or pi
 - **Never add volatile detail.** A sync keeps the pages short: field numbers, layouts, addresses, ports,
   formulas and implementation names stay in the specification (`explainer/docs/writing-guide.md`,
   Keep it stable). When upstream changes such a detail, delete it from the page if the sentence reads
-  without it. `node checks/check-detail.mjs` fails on the patterns; do not add `detail-allow` to pass.
+  without it. `node checks/check-spec-detail.mjs` fails on the patterns; do not add `detail-allow` to pass.
 - **Never pin blind.** Re-pinning a repository is a claim that the site text matches that commit.
   Pin only what you reviewed in step 3.
 
@@ -69,8 +69,29 @@ pnpm exec kse sync-upstream
 
 This clones or fetches each repository into `.upstream/<id>/`, prints and writes
 `.upstream/report.md`, and writes one patch per moved repository, restricted to that source's
-`watch` paths, at `.upstream/diffs/<id>.patch`. If the report says nothing moved, stop: tell the
-user the pins are current (and the date of `lastSynced`).
+`watch` paths, at `.upstream/diffs/<id>.patch`. If the report says nothing moved, go to step 1b
+and stop after it.
+
+### 1b. Audit what changed locally, and record a check that found nothing
+
+Run this at the start of every sync, before any upstream edit, so uncommitted or unaudited edits
+are judged before the run calls itself a no-op:
+
+```bash
+pnpm exec kse audit-input                                  # in explainer/
+node .claude/skills/clpr-audit/repo-input.mjs --live       # from the repository root
+node .claude/skills/clpr-audit/changed-input.mjs           # cuts _GROUPS.json to what changed
+```
+
+`changed-input.mjs` lists every input whose text differs from the last recorded clean audit (in
+`.upstream/audit-recorded.json`; with no record, every input). If it lists any, run the
+`clpr-audit` skill on those inputs now; once they are clean, `changed-input.mjs --record`.
+
+If nothing moved upstream, finish with
+`node .claude/skills/clpr-sync/mark-checked.mjs`: it fetches again, confirms every pin equals
+its upstream head, and sets `lastChecked` in `sources.json` to today (exit 1, nothing written, if
+a repository moved). Tell the user the pins are current, with `lastSynced` and `lastChecked`, and
+what the local audit found.
 
 For each moved repository, read:
 
@@ -170,7 +191,7 @@ disagree, and if any element id is duplicated (sim ids end in `-sim` or `-dev` f
 
 ```bash
 pnpm exec kse pin-upstream            # or: pnpm exec kse pin-upstream clpr-spec governance
-pnpm run verify                           # (includes check-detail) build, then every gate: provenance, links, vocabulary, data rows,
+pnpm run verify                           # (includes check-spec-detail) build, then every gate: provenance, links, vocabulary, data rows,
                                          # content map, anchors, browser, dark-theme sims, overflow at 400px
 ```
 
@@ -180,7 +201,8 @@ today; the provenance table on both pages regenerates from the manifest at build
 Then run the `clpr-audit` skill on the sections and data rows you changed (all of them after a
 large sync): `pnpm exec kse audit-input` pairs each section's text with the passages its refs
 cite at the new pins, `node .claude/skills/clpr-audit/repo-input.mjs` (from the repository root)
-does the same for the website's copy, and the skill judges every statement. The bar before the changelog entry is
+does the same for the website's copy, `node .claude/skills/clpr-audit/changed-input.mjs` keeps
+only what changed since the last recorded audit, and the skill judges every statement. The bar before the changelog entry is
 zero drifted and zero unsupported findings; an `illustration` verdict is only acceptable inside a
 section flagged `illustration: true` in `sections.json`.
 
@@ -218,7 +240,7 @@ Upstream: clpr-spec da68222 → 1a2b3c4 (3 commits), governance 5251371 → 9f8e
 
 ```bash
 git checkout -b sync/$(date +%F)          # if not already on a sync branch
-git add -A
+git add <each file this sync changed>   # explicit paths: never sweep in uncommitted edits that are not the sync's
 git commit -s -m "sync: clpr-spec@1a2b3c4, governance@9f8e7d6" -m "<the changelog bullets>"
 git push -u origin HEAD
 gh pr create --fill --body-file .upstream/report.md    # or describe the branch to the user if gh is unavailable
@@ -234,7 +256,7 @@ on `main` and push; otherwise leave the merge to a human.
 Tell the user, briefly: which repositories moved and by how many commits; which site sections,
 journey steps and simulations changed and why; which pins moved; that the checks passed; any
 upstream ambiguities worth raising; and where the branch or PR is. If nothing moved, say so with
-the `lastSynced` date.
+the `lastSynced` and `lastChecked` dates and the local audit's findings.
 
 ## Adding a new upstream repository
 

@@ -4,7 +4,7 @@
 // every upstream sync, so they are not written into the pages' prose. A line (or the line before it, or the
 // line before a code fence) carrying `detail-allow: <reason>` is exempt; the reason keeps the exception
 // reviewable. `--list` prints the exceptions instead of failing, for the weekly upstream report.
-//   node checks/check-detail.mjs [--list]
+//   node checks/check-spec-detail.mjs [--list]
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';

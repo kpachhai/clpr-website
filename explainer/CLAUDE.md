@@ -38,7 +38,7 @@ documentation is in `docs/` (start at `docs/README.md`); this file is the short 
    number: `<SecRef id="…" />` prints it from the registry.
 6. **The specification's words are the names.** Endpoint, CLPR Service, outbound queue, message
    id, running hash, trust anchor, endpoint manifest, commit and reveal, ledger, bundle,
-   connector, verifier. Explain each in plain words at first use; never rename it (no couriers,
+   connector, verifier. Explain each in plain words at first use; never rename it (no couriers, <!-- vocab-allow: rule text naming retired words -->
    post offices, outboxes, fingerprints, signature cards, notebooks). An everyday comparison may
    appear once, introduced as a comparison, on a line marked `vocab-allow`. `pnpm run check` runs
    `kse check-vocab`, which fails on anything else.
@@ -57,7 +57,7 @@ documentation is in `docs/` (start at `docs/README.md`); this file is the short 
    inside SVG without the global `svg [hidden]` rule.
 9. **Keep it stable.** State what stays true across versions and leave field numbers, layouts, addresses,
    ports, formulas and implementation names to the specification. When a sync changes such a detail,
-   delete it where the sentence reads without it. `checks/check-detail.mjs` (in `pnpm run check`) fails
+   delete it where the sentence reads without it. `checks/check-spec-detail.mjs` (in `pnpm run check`) fails
    on the patterns; an exception carries `detail-allow: reason`. The LFDT website requirements (neutral,
    no vendor programs, quotes or hype) are in `docs/writing-guide.md`, and `pnpm run check:policy` at
    the repository root enforces them for the website's own copy.
@@ -91,8 +91,8 @@ Conventions every sim follows; copy `ChannelLife.astro` or `RunningHash.astro` a
   default under a dark system), diagram text, overflow at 400px on both pages, then
   `check:dark` (the sims, diagram text and overflow again in the dark theme, through
   `checks/browser/theme-preload.cjs`; see D21). The command to run before calling anything done.
-- `node checks/browser/check-diagram-text.mjs`: after a build, every label in every figure and
-  simulation stays inside its box and the drawing, in the fonts the pages ship.
+- `pnpm exec kse check-diagram-text`: after a build, every label in every figure, simulation and
+  the hero stays inside its box and the drawing, in the fonts the pages ship.
 - `pnpm exec kse check-scroll`: neither page scrolls by itself after load (a simulation once did).
 - `pnpm run check:anchors`: every upstream reference resolves in `.upstream/` (after a sync fetch).
 - `pnpm test`: build then check.

@@ -97,7 +97,7 @@ export const comparison = {
   eyebrow: "Why bridgeless",
   title: "Proofs take the place of a trusted middle party.",
   lead:
-    "Interledger solutions often add an intermediary consensus layer or a federated bridge: a party in the middle that has to be trusted. CLPR adds no intermediary network, bridge validator set or token. Each ledger verifies the other’s state proofs with the Channel’s Verifier Contract, and the Endpoints that carry them cannot forge them, because every bundle is proven.",
+    "Interledger solutions often add an intermediary trust layer, such as a federated bridge: a party in the middle that has to be trusted. CLPR adds no intermediary network, bridge validator set or token. Each ledger verifies the other’s state proofs with the Channel’s Verifier Contract, and the Endpoints that carry them cannot forge them, because every bundle is proven.",
   columns: { bridge: "Many bridges", clpr: "CLPR" },
   caption: "How CLPR differs from bridge-based interoperability",
   diagrams: {

@@ -12,7 +12,7 @@ const msgs = ['ping', 'pay Bo 5', 'config update', 'ping', 'pay Cy 2'];
 <div class="sim rhash" id={id} aria-busy="true">
   <div class="sim__head"><div><span class="kind">Simulation</span><h3>Five messages, one chain of running hashes</h3></div><span class="pill ok" data-role="status">chain intact</span></div>
   <div class="sim__body">
-    {detail && <p class="small" style="margin:0 0 10px">Each running hash is computed from the previous running hash and the SHA-256 of the message's payload bytes, and both sides start the chain at 32 zero bytes. The bundle proves only the running hash of its last message; the receiver recomputes the chain from its own stored running hash and compares. Here each payload is the text shown; the protocol hashes the canonical protobuf bytes of the message.</p>}
+    {detail && <p class="small" style="margin:0 0 10px">Each running hash is computed from the previous running hash and a hash of the message's payload. The bundle proves only the running hash of its last message; the receiver recomputes the chain from its own stored running hash and compares. Here each payload is the text shown, a simplification of how the protocol encodes a message.</p>}
     <div class="table-wrap rhash__wrap" style="margin:0">
       <table>
         <thead><tr><th>#</th><th>message</th><th>running hash after it</th><th>proven?</th><th>check</th></tr></thead>

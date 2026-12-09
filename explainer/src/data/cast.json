@@ -66,7 +66,7 @@
     {
       "name": "Connector",
       "color": "var(--money)",
-      "plain": "The account that pays. It authorizes a message on the sending side and pays for running it on the receiving side. If it breaks that promise, its stake is slashed.",
+      "plain": "The account that pays. It authorizes a message on the sending side and pays for running it on the receiving side. If it breaks that promise, its stake can be slashed.",
       "spec": "An economic actor on both ledgers of a channel. It authorizes messages on the source ledger and pays for their execution on the destination. Its stake can be slashed.",
       "refs": [
         { "doc": "overview", "anchor": "2-major-parts", "label": "Overview §2" },

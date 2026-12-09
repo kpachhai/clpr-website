@@ -9,12 +9,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "kse check && node checks/check-detail.mjs",
-    "check:detail": "node checks/check-detail.mjs",
+    "check": "kse check",
+    "check:detail": "node checks/check-spec-detail.mjs",
     "check:anchors": "kse check-anchors",
-    "check:browser": "kse check-scroll && kse check-sims && node checks/browser/check-diagram-text.mjs",
-    "verify": "astro build && kse check && node checks/check-detail.mjs && kse check-anchors && kse check-scroll && kse check-sims && DARK=1 kse check-sims && node checks/browser/check-diagram-text.mjs && kse overflow / 400 && kse overflow /developers/ 400 && pnpm run check:dark",
-    "check:dark": "export THEME=dark NODE_OPTIONS=--require=./checks/browser/theme-preload.cjs && kse check-sims && node checks/browser/check-diagram-text.mjs && kse overflow / 400 && kse overflow /developers/ 400",
+    "check:browser": "kse check-scroll && kse check-sims && kse check-diagram-text",
+    "verify": "astro build && kse check && kse check-anchors && kse check-scroll && kse check-sims && DARK=1 kse check-sims && kse check-diagram-text && kse overflow / 400 && kse overflow /developers/ 400 && pnpm run check:dark",
+    "check:dark": "export THEME=dark NODE_OPTIONS=--require=./checks/browser/theme-preload.cjs && kse check-sims && kse check-diagram-text && kse overflow / 400 && kse overflow /developers/ 400",
     "content-map": "kse content-map",
     "sync:fetch": "kse sync-upstream",
     "sync:status": "kse sync-upstream --report-only",
@@ -26,8 +26,8 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "astro": "^7.4.12",
-    "knowledge-site-engine": "0.1.1"
+    "astro": "^7.4.14",
+    "knowledge-site-engine": "0.3.5"
   },
   "devDependencies": {
     "playwright": "^1.63.0"

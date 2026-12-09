@@ -166,7 +166,7 @@ const phaseOf = (p: string) => journey.phases.find((x) => x.id === p)!;
           {(['forward', 'reverse'] as const).map((dir) => (dir === 'forward' ? journey.steps : journey.reverse).map((s) => (
             <div data-step-card={s.n} data-dir={dir} hidden>
               <div class="phase">{phaseOf(s.phase).title} · step {s.n} of 28 · {journey.directions[dir].label}</div>
-              <h4>{s.title}</h4>
+              <h4>{mode === 'plain' && s.titlePlain ? s.titlePlain : s.title}</h4>
               {(mode === 'plain' || mode === 'both') && <p>{s.plain}</p>}
               {(mode === 'protocol') && <p>{s.protocol}</p>}
               {mode === 'both' && <p class="proto"><strong>In protocol terms.</strong> {s.protocol}</p>}
@@ -181,7 +181,7 @@ const phaseOf = (p: string) => journey.phases.find((x) => x.id === p)!;
             <>
               <li class="phase-row" data-phase={p.id} style="cursor:default;color:var(--text-3);font-size:0.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;grid-template-columns:1fr"><span>{p.title}</span></li>
               {(dir === 'forward' ? journey.steps : journey.reverse).filter((s) => s.phase === p.id).map((s) => (
-                <li data-step={s.n} tabindex="0" role="button"><span class="n">{s.n}</span><span>{s.label}</span></li>
+                <li data-step={s.n} tabindex="0" role="button"><span class="n">{s.n}</span><span>{mode === 'plain' && s.labelPlain ? s.labelPlain : s.label}</span></li>
               ))}
             </>
           ))}

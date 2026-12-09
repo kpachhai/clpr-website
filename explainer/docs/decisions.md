@@ -178,7 +178,7 @@ documents. The landing page's copy keeps its sources in `src/content/site-refs.j
 repositories (implementation status, releases, licences) are listed there as live checks.
 
 **Why.** The first whole-repository audit found the landing page claiming things the explainer had
-long since corrected, such as "nothing in between" and immutable verifiers, and a Hiero status that
+long since corrected, such as "nothing in between" and immutable verifiers, and a Hiero status that <!-- vocab-allow: decision record quoting corrected claims -->
 had changed upstream. An audit that reaches only one of two surfaces lets them disagree.
 
 **Consequences.** A new or changed block in `site.ts` needs an entry in `site-refs.json`, or
@@ -199,7 +199,7 @@ second site. Keeping figures as static markup keeps `export-single`, the anchor 
 figure preview working, and the same drawing claims stay checkable.
 
 **Consequences.** Structural drawings keep boxes, restyled; the box fills are opaque so a line
-behind a box never crosses its label. `checks/browser/check-diagram-text.mjs` also holds labels
+behind a box never crosses its label. The diagram text check (`kse check-diagram-text`) also holds labels
 inside ledger orbs and checks the hero. `kse preview-diagram` draws the new shapes unstyled, so
 the look is judged on the built page.
 
@@ -293,3 +293,30 @@ CLPR Service §7 recovery rows. Recommendations are stated as what the specifica
 as protocol rules. Endpoints post no bond and are not slashed (Stakes and bonds §3), so the pages,
 figures and simulations no longer say they are. The specification now documents Besu as a ledger, so
 the retired-word pattern for "Besu" was removed with this change and the name may appear in prose.
+
+## D24. Engine 0.2: the website's routes and no analogy floor
+
+**Decision.** The engine's own `check-links` checks the pages; `pack.json` `links.host` points it at
+the website's routes (`../src/app/<path>/page.tsx`), so a link to `/issues/`, `/governance/` or
+`/blog/` passes while the website has that page and fails once it does not. The pack's own copy of the
+link check is gone: from 0.2 the engine refuses a pack check named after an engine gate. `pack.json`
+`structure.depth` lowers the general page's analogy floor to 0.
+
+**Why.** A pack check that replaced an engine gate meant the engine's gate never ran, which is why the
+engine now refuses one. The depth gate asks the page for everyone for two analogy callouts by default,
+while ground rule 6 lets an everyday comparison appear once, introduced as a comparison on a line
+marked `vocab-allow`, because the specification's words are the names; a floor would ask for more.
+The other depth floors (words, sections, visuals) keep the engine's defaults.
+
+## D25. Ledgers keep the names upstream gives them
+
+**Context.** The pages called Besu "an EVM ledger that reaches consensus with QBFT", which made a
+proof type read as a ledger name. The specification names Besu (`ledgers/besu/`), and the reference
+contracts name their verifiers by ledger (`src/verifiers/evm/ethereum`, `sei`, `tempo`, `avalanche`).
+
+**Decision.** A ledger is named the way the pinned specification or code names it. A ledger that no
+pinned repository names is "an EVM ledger". QBFT and CometBFT name proof types only.
+
+**Consequences.** Besu is named in the ledger rows, the catalog, the general page and the reference
+labels. A verifier for another ledger that appears in the code may be named by that ledger when the
+site describes it.

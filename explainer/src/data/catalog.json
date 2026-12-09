@@ -6,7 +6,7 @@
       "name": "The specification",
       "where": "LFDT-CLPR/clpr-spec",
       "plain": "The rules every implementation must follow, with advice for deployments. An overview explains the parts, the message flow, the trust model and the roles. The Protocol states what every implementation must do; the Ledger Specifications state, for each ledger, how its bundles are gathered, proven and verified; and the Recommendations advise on the design of a deployment, which may differ. Changes to the Protocol are made through CLPR Improvement Proposals (CLIPs). Earlier documents are kept in an archive for reference only.",
-      "detail": "The overview is non-normative. The Protocol (MUST) is a set of modules, with a non-normative list of open issues beside them; the Ledger Specifications (MUST for one ledger) cover Hiero and one EVM ledger that reaches consensus with QBFT, each with its bundle aggregation and proof schemes, and a verifier API per ledger or ledger family; the Recommendations (SHOULD) cover the CLPR Service, connector stakes and channel economics. Each version is final once released, and the next is prepared on the main branch; implementations target a final version, never main. CLIP-0001 defines how the specification is governed and changed, by Editors and Maintainers. The specification is under the Community Specification License 1.0; code in the repository is under Apache-2.0.",
+      "detail": "The overview is non-normative. The Protocol (MUST) is a set of modules, with a non-normative list of open issues beside them; the Ledger Specifications (MUST for one ledger) cover Hiero and Besu, each with its bundle aggregation and proof schemes, and a verifier API per ledger or ledger family; the Recommendations (SHOULD) cover the CLPR Service, connector stakes and channel economics. Each version is final once released, and the next is prepared on the main branch; implementations target a final version or a release candidate, never main. CLIP-0001 defines how the specification is governed and changed, by Editors and Maintainers. The specification is under the Community Specification License 1.0; code in the repository is under Apache-2.0.",
       "refs": [
         {
           "doc": "repo",
@@ -75,8 +75,8 @@
       "k": "svcB",
       "name": "CLPR Service, contract (EVM)",
       "where": "LFDT-CLPR/clpr-smart-contracts",
-      "plain": "On EVM ledgers the CLPR Service is a set of Solidity contracts. One immutable front door holds all the state and forwards each call to a module that knows how to handle it: channels, messaging, bundles, connectors, administration. Built and tested with Foundry.",
-      "detail": "One router contract holds the state and delegates each call to a logic module; libraries carry the state changes and the protobuf codecs. A snapshot of the storage layout is checked in CI because the logic modules and the EVM verifiers depend on the slot positions. A deployed service stays disabled until it is explicitly enabled.",
+      "plain": "On EVM ledgers the CLPR Service is a set of Solidity contracts. One immutable front door holds all the state and forwards each service call to a module that knows how to handle it: channels, messaging, bundles, connectors, administration.",
+      "detail": "One router contract holds the state and delegates each call to a logic module; libraries carry the state changes and the protobuf codecs. A deployed service stays disabled until it is explicitly enabled.",
       "refs": [
         {
           "doc": "repo",
@@ -108,8 +108,8 @@
       "k": "verB",
       "name": "Verifier contracts",
       "where": "LFDT-CLPR/clpr-smart-contracts",
-      "plain": "The specialists that check another ledger's proofs. Each channel names one when it is opened and keeps it for life, though the contract behind it may be upgradeable. The specification documents proof schemes for two ledgers: Hiero (paths into its state under the network's threshold signature) and an EVM ledger that reaches consensus with QBFT (validator seals on block headers plus proofs of the CLPR Service contract's storage). A verifier contract combines one proof scheme of the source ledger with the verifier API of the destination ledger. The repository also carries verifier code for other consensus families.",
-      "detail": "The Hiero verifier decodes the state proof, derives the block root, checks the network's aggregate threshold signature and walks the leaf paths. The QBFT verifiers check validator seals on block headers, then account and storage proofs; one reads the validator set from block headers, one from a validator contract. On Hiero, built-in verifiers at fixed system addresses check bundles from Hiero and from QBFT ledgers without a deployed contract.",
+      "plain": "The specialists that check another ledger's proofs. Each channel names one when it is opened and keeps it for life, though the contract behind it may be upgradeable. The specification documents proof schemes for two ledgers: Hiero (paths into its state under the network's threshold signature) and Besu, an EVM ledger (validator seals on block headers plus proofs of the CLPR Service contract's storage). A verifier contract combines one proof scheme of the source ledger with the verifier API of the destination ledger. The repository also carries verifier code for other consensus families.",
+      "detail": "The Hiero verifier decodes the state proof, derives the block root, checks the network's aggregate threshold signature and walks the leaf paths. The QBFT verifiers check validator seals on block headers, then account and storage proofs; they differ in where the validator set comes from. On Hiero, built-in verifiers at fixed system addresses check bundles from Hiero and from Besu ledgers, without a deployed contract.",
       "refs": [
         {
           "doc": "repo",
@@ -162,8 +162,8 @@
       "k": "epB",
       "name": "Endpoint (relay) for EVM ledgers",
       "where": "LFDT-CLPR/clpr-endpoint",
-      "plain": "The endpoint program for EVM ledgers. It watches its own ledger's CLPR Service, talks to endpoints on the other side over gRPC, builds proofs of what its ledger has queued, dry-runs every bundle it receives, and submits the good ones as ordinary transactions. Its key signs and pays for its own transactions. It does not authenticate the endpoints it syncs with: a bundle is accepted on its proof, checked by the channel's verifier, so an endpoint can delay a message but cannot forge one.",
-      "detail": "It reads the chain over JSON-RPC, polling rather than subscribing to events, signs and submits its own transactions, and runs one sync loop per channel. Peers are chosen at random, weighted by past successes, and failing peers back off. One gRPC listener serves sync and the ledger configuration query, without TLS. It builds proofs for QBFT ledgers among others, and handles Hiero only as a peer.",
+      "plain": "The endpoint program for EVM ledgers. It watches its own ledger's CLPR Service, talks to endpoints on the other side over gRPC, builds proofs of what its ledger has queued, and dry-runs each bundle before submitting it as an ordinary transaction. Its key signs and pays for its own transactions. It does not authenticate the endpoints it syncs with: a bundle is accepted on its proof, checked by the channel's verifier, so an endpoint can delay a message but cannot forge one.",
+      "detail": "It reads the chain over JSON-RPC, polling rather than subscribing to events, signs and submits its own transactions, and runs one sync loop per channel. Peers are chosen at random, weighted by past successes, and failing peers back off. One gRPC listener serves sync and the ledger configuration query, without TLS. It builds proofs for Besu ledgers among others, and handles Hiero only as a peer.",
       "refs": [
         {
           "doc": "repo",
@@ -278,6 +278,11 @@
         },
         {
           "doc": "connectorSetup",
+          "anchor": "2-registration",
+          "label": "Connector setup §2"
+        },
+        {
+          "doc": "connectorSetup",
           "anchor": "5-removal",
           "label": "Connector setup §5"
         },
@@ -308,7 +313,7 @@
       "name": "Applications",
       "where": "The application interface; anything you deploy",
       "plain": "Your program. It calls one function to send and implements two callbacks to receive: one for an incoming message (the data it returns becomes the reply) and one for the reply to a message it sent. It chooses, and should vet, the channel and the connector for each message; proofs, endpoints and verification are handled below it, and it pays its connector on the connector's own terms.",
-      "detail": "The send call names the channel, the connector, the target application and the message data, and returns the message id. The reply callback is invoked best-effort and only for senders with code. The repository's end-to-end test application shows a contract acting as both sender and receiver.",
+      "detail": "The send call names the channel, the connector, the target application and the message data, and returns the message id. The reply callback is best effort: a failed call, or a sender that cannot be invoked, does not affect the reply. The repository's end-to-end test application shows a contract acting as both sender and receiver.",
       "refs": [
         {
           "doc": "repo",
@@ -321,6 +326,11 @@
           "id": "clpr-smart-contracts",
           "path": "test/E2EApplication.sol",
           "label": "E2EApplication.sol"
+        },
+        {
+          "doc": "messaging",
+          "anchor": "6-delivery-to-the-application",
+          "label": "Messaging §6"
         },
         {
           "doc": "overview",

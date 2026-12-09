@@ -38,7 +38,7 @@ jobs:
             echo
             echo 'A sync should delete this detail where it can, not update it (explainer/docs/writing-guide.md, Keep it stable).'
             echo
-            (cd explainer && node checks/check-detail.mjs --list)
+            (cd explainer && node checks/check-spec-detail.mjs --list)
           } >> report.md
           cat report.md
       - name: Open or update the tracking issue

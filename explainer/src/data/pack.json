@@ -313,11 +313,20 @@
     [
       "\\bcannot drain in slices\\b",
       "a bundle may be a prefix of the sender's queue, in the specification and in the reference contracts"
+    ],
+    [
+      "\\btarget (?:a|the) final version(?: of the specification)?,? never\\b",
+      "CLIP-0001 rule 1: implementations target final versions or release candidates"
     ]
   ],
   "structure": {
     "developers": {
       "minFlows": 0
+    },
+    "depth": {
+      "/": {
+        "analogies": 0
+      }
     }
   },
   "labels": {
@@ -328,5 +337,11 @@
   "themeColor": {
     "light": "#f6f5fb",
     "dark": "#0c0b1d"
+  },
+  "links": {
+    "host": {
+      "dir": "../src/app",
+      "page": "page.tsx"
+    }
   }
 }

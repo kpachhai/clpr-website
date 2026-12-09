@@ -93,7 +93,8 @@ const UNIVERSAL = /\b(every|any|all|only|never|always|nobody|no one|none|nothing
 const RETIRED = (pack.retiredVocab ?? []).map(([pattern, term]) => [new RegExp(pattern, 'i'), term]);
 function claimNotes(lines) {
   const universal = lines.filter((line) => UNIVERSAL.test(line));
-  const retired = lines.flatMap((line) => RETIRED.filter(([pattern]) => pattern.test(line)).map(([, term]) => `${line}  →  use: ${term}`));
+  // A line marked vocab-allow names a retired phrase on purpose (rule text, a decision record), as in kse check-vocab.
+  const retired = lines.filter((line) => !line.includes('vocab-allow')).flatMap((line) => RETIRED.filter(([pattern]) => pattern.test(line)).map(([, term]) => `${line}  →  use: ${term}`));
   return [
     '## Retired phrases (each one is a finding)', '', ...(retired.length ? retired : ['none']), '',
     '## Universal claims to verify first', '', ...(universal.length ? universal : ['none']), '',

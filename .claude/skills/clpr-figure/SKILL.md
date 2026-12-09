@@ -44,7 +44,7 @@ Use the vocabulary where the drawing shows actors and what passes between them.
 
 - `kse preview-diagram` loads only the engine's stylesheet, so it draws `art-*` shapes unstyled:
   use it for layout, not for the look.
-- `pnpm run build`, then `node checks/browser/check-diagram-text.mjs` in `explainer/`: every
+- `pnpm run build`, then `pnpm exec kse check-diagram-text` in `explainer/`: every
   label keeps its room inside its box, and inside its ledger orb (circle or ellipse), in figures,
   simulations and the hero.
 - Look at it, at desktop and at 400px: `pnpm exec kse shot <path> <out.png> 1440 false` and

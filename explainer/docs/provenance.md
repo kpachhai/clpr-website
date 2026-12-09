@@ -80,6 +80,8 @@ bundles` is `oi-4-compensation-for-sending-bundles`, and ``2.1 `registerChannel`
 - every `href="#…"` resolves to an id on the same page;
 - every relative or root-relative link resolves to a file in `dist/` (root-relative links carry the
   `BASE_PATH` prefix when the site is built under one, as under `/plumbing/` in the website; the checker strips it);
+- a root-relative link to a page of the website, such as `/issues/`, resolves when the website has that
+  route: `pack.json` `links.host` points the engine at `src/app/<path>/page.tsx` beside `explainer/`;
 - external links are counted, not fetched.
 
 **`kse check-anchors`** (run explicitly; needs `.upstream/` from a sync fetch)

@@ -19,7 +19,7 @@
     },
     {
       "id": "qbft",
-      "name": "An EVM ledger that reaches consensus with QBFT",
+      "name": "Besu, an EVM ledger that reaches consensus with QBFT",
       "proof": "A block header carrying the validators' seals, plus a proof of the CLPR Service contract's storage that holds the data. Three proof schemes differ in where the validator set comes from: epoch boundary headers, every block header, or a validator contract",
       "status": "documented",
       "specDir": "ledgers/besu",
@@ -27,7 +27,7 @@
       "service": "A smart contract",
       "endpoint": "Registered endpoints; under the recommended design, the CLPR Service administrator admits them",
       "refs": [
-        { "doc": "repo", "id": "clpr-spec", "path": "ledgers/besu/ledger.md", "label": "EVM ledger specification (QBFT)" },
+        { "doc": "repo", "id": "clpr-spec", "path": "ledgers/besu/ledger.md", "label": "Besu ledger specification" },
         { "doc": "repo", "id": "clpr-spec", "path": "ledgers/evm/verifier-api.md", "label": "EVM verifier API" },
         { "doc": "repo", "id": "clpr-spec", "path": "ledgers/README.md", "label": "ledgers and proof schemes" },
         { "doc": "overview", "anchor": "5-roles", "label": "Overview §5" },
@@ -44,11 +44,12 @@
       "specDir": null,
       "codeDir": "src/verifiers/evm/ethereum",
       "service": "Solidity contracts",
-      "endpoint": "The endpoint program",
+      "endpoint": "The endpoint program builds Ethereum proofs, but in a layout the Ethereum verifier contract rejects",
       "refs": [
         { "doc": "repo", "id": "clpr-smart-contracts", "path": "src/verifiers/evm/ethereum/EthMainnetVerifier.sol", "label": "EthMainnetVerifier.sol" },
         { "doc": "repo", "id": "clpr-smart-contracts", "path": "src/verifiers/evm/ethereum/README.md", "label": "verifier README" },
-        { "doc": "repo", "id": "clpr-endpoint", "path": "clpr-relay-app/src/main/java/org/hiero/clpr/relay/app/ProofType.java", "label": "endpoint proof types" }
+        { "doc": "repo", "id": "clpr-endpoint", "path": "clpr-relay-app/src/main/java/org/hiero/clpr/relay/app/ProofType.java", "label": "endpoint proof types" },
+        { "doc": "repo", "id": "clpr-endpoint", "path": "clpr-relay-evm/src/main/java/org/hiero/clpr/relay/evm/EthereumPosProofCodec.java", "label": "endpoint Ethereum proof format" }
       ]
     },
     {
@@ -87,7 +88,7 @@
       "status": "mock",
       "specDir": null,
       "codeDir": "src/verifiers/evm/avalanche",
-      "service": "Solidity contracts",
+      "service": "Not specified",
       "endpoint": "None: the endpoint program does not support it",
       "refs": [
         { "doc": "repo", "id": "clpr-smart-contracts", "path": "src/verifiers/evm/avalanche/MockAvalancheVerifier.sol", "label": "MockAvalancheVerifier.sol" },

@@ -5,7 +5,7 @@ import { verifierIface, transitions } from '../../../lib/sources';
 ---
 <Figure
   lead="Stateless on purpose."
-  caption="The Endpoint submits the bundle to the CLPR Service. The Service passes it, with the trust anchor stored with the channel and the channel context, which never changes, to the channel's verifier, and acts on what comes back; a new trust anchor comes back only when the bundle proves a change. The Service never reads the proof bytes itself."
+  caption="The Endpoint submits the bundle to the CLPR Service. The Service passes it, with the trust anchor stored with the channel and the channel context, which never changes, to the channel's verifier and acts on what comes back. The Service never reads the proof bytes itself."
   source={[{ label: 'Verifier interface §3', href: verifierIface('3-verifybundle') }, { label: 'Verifier interface §1', href: verifierIface('1-verifier-contracts-and-trust-anchors') }, { label: 'Verifier interface §4', href: verifierIface('4-trust-anchor-changes') }, { label: 'Channel state transitions §2', href: transitions('2-bundle-processing') }]}
   kind="spec"
   minWidth={740}

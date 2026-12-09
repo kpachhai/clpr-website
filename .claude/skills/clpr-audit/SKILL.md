@@ -36,13 +36,13 @@ and never edits: its output is a report the maintainer or the `clpr-sync` skill 
 - **Known overstatements.** `explainer/docs/writing-guide.md` ("Things not to claim") lists the
   claims this protocol invites and upstream does not support: nothing in between, immutable
   verifiers, zero custody, latency bounds, endpoints as trustless, delivery guarantees, payload
-  interpretation, vendor names for ledger types, claims about other designs, maturity, maintainers
+  interpretation, ledger names no pinned repository uses, claims about other designs, maturity, maintainers
   and Hiero status. Judge every surface against that list. The `retiredVocab` patterns in
   `pack.json` flag some of them mechanically (`kse check-vocab` fails on them); both input steps
   list the hits.
 - **Stability.** Field names and numbers, layouts, addresses, ports, formulas and implementation names
   go stale at every sync. Report such a statement as `too-detailed` and recommend deleting it, not
-  correcting it. `node checks/check-detail.mjs` (in `explainer/`) finds the mechanical cases; list each
+  correcting it. `node checks/check-spec-detail.mjs` (in `explainer/`) finds the mechanical cases; list each
   `detail-allow` exception (`--list`) and judge whether its reason still holds.
 - **LFDT website requirements.** Judge every surface against the list in
   `explainer/docs/writing-guide.md` (LFDT website requirements): lab not project, the footer items, no
@@ -66,7 +66,10 @@ and never edits: its output is a report the maintainer or the `clpr-sync` skill 
 1. **Prepare.** In `explainer/`: `pnpm run sync:fetch` if `.upstream/` is missing, then
    `pnpm exec kse audit-input`. At the repository root:
    `node .claude/skills/clpr-audit/repo-input.mjs --live` (after `kse audit-input`, because it
-   adds its files to `_GROUPS.json`). With the website built and served (`pnpm build && pnpm start`):
+   adds its files to `_GROUPS.json`). Then `node .claude/skills/clpr-audit/changed-input.mjs`
+   cuts `_GROUPS.json` to the inputs whose text changed since the last recorded clean audit, local
+   edits included (`--all` keeps every input; with no record in `.upstream/audit-recorded.json`,
+   every input counts as changed). A whole-repository audit uses `--all`. With the website built and served (`pnpm build && pnpm start`):
    `node .claude/skills/clpr-audit/website-shots.mjs`. The engine's `_BRIEF.md` says "the
    site-audit skill"; that means this one.
 2. **Judge, one file at a time.** For each statement record a verdict:
@@ -119,6 +122,9 @@ and never edits: its output is a report the maintainer or the `clpr-sync` skill 
 6. **Report to the user**: the coverage table, every finding that is not `matches`, and where the
    report is. Zero drifted, unsupported and overstatement findings is the bar for a release or a
    sync; anything else goes to `clpr-sync` or a hand edit, and the audit runs again on what changed.
+   When the judged inputs are clean, run `node .claude/skills/clpr-audit/changed-input.mjs --record`
+   so the next audit starts from them. Record only after a clean audit: the record says those
+   inputs were judged.
 
 ## What the inputs do not reach
 
